@@ -1,0 +1,3959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Silah - Compare Credit Cards</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f6ff;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            width: 100%;
+            min-height: 85px;
+            background: rgb(255, 255, 255);
+            display: flex;
+            align-items: center;
+            padding: 15px 35px;
+            gap: 12px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #5c55bd;
+            white-space: nowrap;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-left: 55px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .navbar a:hover {
+            color: #6048d8;
+        }
+
+        .sidebox {
+            margin-left: auto;
+            padding: 10px 15px;
+            min-width: 105px;
+            text-align: center;
+            border: 1px solid #222;
+            border-radius: 12px;
+            background: #c499ff;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .sidebox:hover {
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 820px;
+            padding: 90px 7% 50px;
+            background: #f1f6ff;
+            position: relative;
+        }
+
+        .connect {
+            display: inline-block;
+            padding: 7px 18px;
+            border: 1px solid #b096c8;
+            border-radius: 17px;
+            font-size: 15px;
+            color: #7b00ee;
+            background: #fff;
+        }
+
+        .hero-title {
+            margin-top: 35px;
+            position: relative;
+            z-index: 2;
+            font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+            font-size: clamp(42px, 5vw, 68px);
+            line-height: 1.08;
+            max-width: 760px;
+            color: #111;
+        }
+
+        .hero-title span {
+            color: #49a4ff;
+        }
+
+        .hero-description {
+            margin-top: 35px;
+            max-width: 800px;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #858585;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .find-button,
+        .browse-button {
+            border-radius: 12px;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        .find-button {
+            background: #00aaff;
+            color: #fff;
+            border: 1px solid #111;
+        }
+
+        .browse-button {
+            background: #f3e6ff;
+            border: 1px solid #aaa;
+        }
+
+        .find-button:hover,
+        .browse-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-line {
+            width: 650px;
+            max-width: 100%;
+            border-top: 1px solid #ddd;
+            margin-top: 55px;
+        }
+
+        .statistics {
+            display: flex;
+            gap: 85px;
+            margin-top: 30px;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        .statistics-labels {
+            display: flex;
+            gap: 55px;
+            margin-top: 8px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CATEGORY BAR
+        ========================= */
+
+        .category-bar {
+            width: 100%;
+            min-height: 100px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            overflow-x: auto;
+            background: rgba(0,0,0,.85);
+        }
+
+        .category {
+            min-width: max-content;
+            padding: 10px 18px;
+            border: 1px solid #222;
+            border-radius: 15px;
+            text-align: center;
+            background: rgba(0,0,0,.5);
+            color: #fff;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .category:hover {
+            transform: translateY(-2px);
+        }
+
+        .category.active {
+            background: #0099ff;
+        }
+
+        /* =========================
+           RESULTS
+        ========================= */
+
+        .results-area {
+            width: 100%;
+            padding: 45px 7% 100px;
+            background: #f1f6ff;
+        }
+
+        .results-layout {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* =========================
+           FILTER
+        ========================= */
+
+        .filter-wrapper {
+            width: 100%;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 18px rgba(0,0,0,.08);
+            position: sticky;
+            top: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            height: 55px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+
+        .search-icon {
+            font-size: 23px;
+            color: #777;
+            margin-right: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            background: transparent;
+        }
+
+        .filter-scroll {
+            max-height: 650px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: #dce8fe #f1f6ff;
+        }
+
+        .filter-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-track {
+            background: #eee;
+            border-radius: 10px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-thumb {
+            background: #b8b8b8;
+            border-radius: 10px;
+        }
+
+        .filter-section {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-title {
+            margin-bottom: 13px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            color: #666;
+        }
+
+        .filter-item {
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .filter-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-checkbox {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid #aaa;
+            border-radius: 5px;
+            margin-right: 11px;
+            flex-shrink: 0;
+            background: #fff;
+        }
+
+        .filter-item input:checked + .custom-checkbox {
+            background: #3154d9;
+            border-color: #3154d9;
+        }
+
+        .filter-item input:checked + .custom-checkbox::after {
+            content: "✓";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .item-name {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .count {
+            font-size: 13px;
+            color: #999;
+            margin-left: 5px;
+        }
+
+        .more {
+            color: #6251a5;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           SALARY
+        ========================= */
+
+        .salary-section {
+            padding-bottom: 20px;
+        }
+
+        .salary-slider {
+            width: 100%;
+            height: 7px;
+            appearance: none;
+            background: #5141c9;
+            border-radius: 10px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .salary-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: #5141c9;
+            cursor: pointer;
+        }
+
+        .salary-slider::-moz-range-thumb {
+            width: 23px;
+            height: 23px;
+            border: none;
+            border-radius: 50%;
+            background: #5141c9;
+            cursor: pointer;
+        }
+
+        .salary-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 13px;
+        }
+
+        .salary-values span {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .apply-button {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg,#2456d9,#3428a8);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .cards-area {
+            min-width: 0;
+        }
+
+        .cards-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .card-count {
+            padding: 4px 10px;
+            border-radius: 15px;
+            background: #fff;
+            font-size: 11px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(280px,400px));
+            gap: 25px;
+        }
+
+        .credit-card {
+            width: 100%;
+            min-height: 620px;
+            border-radius: 20px;
+            background: #fff;
+            padding: 18px;
+            box-shadow: 0 3px 18px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .credit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,.1);
+        }
+
+        .credit-card.hidden {
+            display: none;
+        }
+
+        .card-image {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .card-bank {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .benefit {
+            border: 1px solid #c6c4c4;
+            border-radius: 10px;
+            padding: 5px 9px;
+            font-size: 12px;
+            background: #f1f6ff;
+        }
+
+        .card-details {
+            margin-top: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            min-height: 30px;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: #8c8c8c;
+            white-space: nowrap;
+        }
+
+        .detail-line {
+            flex: 1;
+            border-top: 1.3px dotted #c1bfbf;
+            margin: 0 10px;
+        }
+
+        .detail-value {
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .card-description {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid #58ffde;
+            border-radius: 12px;
+            background: #d3ffed;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .apply-now {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #6c34f0;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .apply-now:hover {
+            background: #5422cd;
+        }
+
+        .details-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #f1e1ff;
+            color: #6036a8;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO TWO-COLUMN LAYOUT
+        ========================= */
+        .hero-content-wrap {
+            max-width: 1450px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(390px, 500px);
+            align-items: start;
+            gap: 55px;
+        }
+
+        .hero-copy {
+            min-width: 0;
+        }
+
+        .hero-contact-card {
+            width: 100%;
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 15px 45px rgba(30,40,80,.14);
+            position: relative;
+            z-index: 5;
+            margin-top: -5px;
+        }
+
+        .contact-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f5f6fa;
+            color: #8b93a7;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .quick-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f0edff;
+            color: #4a22b5;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 20px;
+            letter-spacing: .6px;
+            margin-bottom: 15px;
+        }
+
+        .quick-badge .badge-icon { margin-right: 6px; }
+
+        .hero-contact-card h2 {
+            color: #0c1020;
+            font-size: 23px;
+            line-height: 1.3;
+            margin: 0 45px 6px 0;
+        }
+
+        .contact-sub-header {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .contact-sub-header strong { color: #0c1020; }
+
+        .quick-form-group { margin-bottom: 15px; }
+
+        .quick-form-group label {
+            display: block;
+            color: #0c1020;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .quick-form-group input,
+        .quick-form-group select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #334155;
+            outline: none;
+        }
+
+        .quick-form-group input:focus,
+        .quick-form-group select:focus {
+            border-color: #4a22b5;
+            background: #fff;
+        }
+
+        .quick-form-group select {
+            appearance: none;
+            background-image: linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
+            background-position: calc(100% - 18px) 18px,calc(100% - 13px) 18px;
+            background-size: 5px 5px,5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        .quick-terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 18px 0 20px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .quick-terms input { margin-top: 3px; flex: 0 0 auto; }
+        .quick-terms a { color: #3154d9; text-decoration: underline; }
+
+        .quick-submit {
+            width: 100%;
+            border: 0;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(90deg,#4d66eb,#3b52d4);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .quick-submit:hover { opacity: .94; }
+
+        .quick-success {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #eaf8ef;
+            color: #177245;
+            font-size: 13px;
+            text-align: center;
+        }
+        .quick-success.show { display: block; }
+
+        /* =========================
+           FOOTER — CLEAN REFERENCE STYLE
+        ========================= */
+        .site-footer {
+            background: #fff;
+            color: #222;
+            border-top: 1px solid #e9e9ef;
+            padding: 34px 7% 0;
+            margin-top: 55px;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: minmax(280px, 1.35fr) repeat(3, minmax(150px, .8fr));
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo-image {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            display: block;
+            flex: 0 0 42px;
+        }
+
+        .footer-brand-title {
+            font-size: 21px;
+            line-height: 1;
+            font-weight: 800;
+            color: #171923;
+        }
+
+        .footer-intro {
+            max-width: 390px;
+            color: #666b78;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .footer-column h3 {
+            margin: 2px 0 11px;
+            color: #171923;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin: 0 0 8px;
+            color: #626775;
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 1.35;
+            transition: color .2s ease;
+        }
+
+        .footer-column a:hover { color: #5c55bd; }
+
+        .footer-about {
+            margin-top: 25px;
+            padding: 18px 0 17px;
+            border-top: 1px solid #ededf2;
+            border-bottom: 1px solid #ededf2;
+            color: #646978;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .footer-about-title {
+            margin: 0 0 8px;
+            color: #171923;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .footer-about strong { color: #272b36; }
+
+        .footer-disclaimer {
+            margin-top: 14px;
+            color: #707582;
+            font-size: 11px;
+            line-height: 1.5;
+            max-width: 1180px;
+        }
+
+        .footer-bottom {
+            margin-top: 16px;
+            padding: 13px 0 16px;
+            border-top: 1px solid #ededf2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            color: #777c88;
+            font-size: 11px;
+        }
+
+        .footer-bottom strong { color: #2a2d36; }
+
+        @media (max-width: 850px) {
+            .footer-top {
+                grid-template-columns: 1.3fr 1fr 1fr;
+                gap: 32px;
+            }
+            .footer-intro { grid-column: 1 / -1; max-width: 700px; }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer { padding: 30px 22px 0; margin-top: 35px; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+            .footer-intro { grid-column: 1 / -1; }
+            .footer-about { margin-top: 22px; }
+            .footer-bottom { align-items: flex-start; flex-direction: column; }
+        }
+
+        /* =========================
+           FINAL MEDIUM FOOTER TUNING
+           Keeps the footer compact, balanced and readable.
+        ========================= */
+        .site-footer{
+            padding-top:32px;
+        }
+        .footer-top{
+            gap:30px;
+        }
+        .footer-brand{
+            margin-bottom:9px;
+        }
+        .footer-logo-image{
+            width:40px;
+            height:40px;
+            flex-basis:40px;
+        }
+        .footer-brand-title{
+            font-size:21px;
+        }
+        .footer-intro{
+            font-size:13px;
+            line-height:1.55;
+        }
+        .footer-column h3{
+            margin-bottom:9px;
+            font-size:12px;
+        }
+        .footer-column a{
+            margin-bottom:7px;
+            font-size:13px;
+            line-height:1.3;
+        }
+        .footer-about{
+            margin-top:22px;
+            padding:17px 0 15px;
+            font-size:12px;
+            line-height:1.55;
+        }
+        .footer-about-title{
+            margin-bottom:7px;
+            font-size:15px;
+        }
+        .footer-disclaimer{
+            margin-top:13px;
+            font-size:11px;
+            line-height:1.5;
+        }
+        .footer-bottom{
+            margin-top:14px;
+            padding:12px 0 15px;
+            font-size:11px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width:1100px) {
+            .navbar {
+                gap: 14px;
+                margin-left: 20px;
+            }
+
+            .navbar a {
+                font-size: 14px;
+            }
+
+            .results-layout {
+                grid-template-columns: 270px 1fr;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:850px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .navbar {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 70px 30px 60px;
+            }
+
+            .hero-content-wrap{
+                grid-template-columns:1fr;
+                row-gap:35px;
+            }
+
+            .hero-contact-card{
+                max-width:520px;
+                width:100%;
+                margin:0 auto;
+                order:2;
+            }
+
+            .hero-copy{order:1;}
+
+            .hero-title {
+                margin-top: 30px;
+                font-size: 42px;
+            }
+
+            .hero-description {
+                font-size: 17px;
+            }
+
+            .statistics {
+                gap: 35px;
+                font-size: 24px;
+            }
+
+            .statistics-labels {
+                gap: 25px;
+            }
+
+            .results-area {
+                padding: 30px 15px 80px;
+            }
+
+            .results-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-wrapper {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width:500px) {
+            .logo-image {
+                width: 42px;
+                height: 42px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .sidebox {
+                min-width: 85px;
+                padding: 9px 8px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 55px 25px 50px;
+            }
+
+            .hero-contact-card{
+                padding:24px 18px;
+                border-radius:22px;
+            }
+
+            .hero-title {
+                font-size: 34px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 190px;
+            }
+
+            .statistics {
+                gap: 22px;
+                font-size: 21px;
+            }
+
+            .statistics-labels {
+                display: none;
+            }
+
+            .category-bar {
+                min-height: 85px;
+                padding: 15px;
+            }
+
+            .category {
+                font-size: 13px;
+            }
+
+            .credit-card {
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .card-image {
+                height: 170px;
+            }
+
+            .detail-label {
+                font-size: 12px;
+            }
+
+            .detail-value {
+                font-size: 10px;
+            }
+        }
+
+
+        .end{
+             font-size: 15px;
+             padding-top: 5px;
+        }
+
+
+
+        .li{
+             border: 1px dotted gainsboro;
+             width: 160px;
+            margin-left: 113px;
+            position: relative;
+            bottom: 7px;
+            font-size: 11px;
+        }
+
+
+        .linewriting{ 
+            margin-left: 280px;
+            font-size: 10px;
+            position: relative;
+            bottom: 12px;
+        }
+        
+        
+
+        .greenbox{
+             border: 1px solid rgb(116, 255, 255);
+             width: 330px;
+             height: 67px;
+             padding: 14px;
+             font-size: 12px;
+             border-radius: 10px;
+             margin-top: 12px;
+             text-align: center;
+             background-color: rgb(210, 255, 240);
+        }
+
+
+        .applynow{ 
+            width: 330px;
+            height: 44px;
+            margin-top: 20px;
+            border-radius: 10px;
+            background-color: #6c34f0;
+            text-align: center;
+            padding: 12px;
+        }
+
+
+
+        .untie{
+             width: 130px;
+             height: 33px;
+             border-radius: 17px;
+             margin-top: 20px;
+             background-color: #f1e1ff;
+             font-size: 12px;
+             padding: 7px;
+        }
+
+
+        .more1{ 
+            border: 1.5px solid rgba(123, 63, 228, 0.3);
+            width: 210px;
+            height: 45px;
+            border-radius: 23px;
+            text-align: center;
+            padding: 12px;
+            margin-left: 270px;
+            color: rgb(124, 58, 237);
+            background: rgb(255, 255, 255);
+        }
+    
+
+
+      
+
+
+        
+    
+        /* =========================
+           CREDIT CARD INFORMATION
+        ========================= */
+        .credit-info-section {
+            width: 100%;
+            background: #f1f6ff;
+            padding: 20px 7% 78px;
+        }
+
+        .credit-info-section .container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .credit-info-section h1 {
+            color: #111827;
+            font-size: 30px;
+            line-height: 1.25;
+            margin: 0 0 28px;
+            font-weight: 800;
+        }
+
+        .credit-info-section h2 {
+            color: #111827;
+            font-size: 28px;
+            line-height: 1.3;
+            margin: 0 0 18px;
+            font-weight: 800;
+        }
+
+        .credit-info-section h3 {
+            color: #111827;
+            font-size: 20px;
+            margin: 0 0 15px;
+        }
+
+        .credit-info-section p {
+            font-size: 20px;
+            margin: 0 0 22px;
+            line-height: 1.7;
+        }
+
+        .credit-info-section .glance-box {
+            background: linear-gradient(110deg, #e0e7ff, #eee8ff);
+            border-radius: 24px;
+            padding: 30px 38px;
+            margin-bottom: 42px;
+        }
+
+        .credit-info-section .glance-box h2 {
+            color: #8247d6;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .credit-info-section .glance-box ul,
+        .credit-info-section .content-section ul {
+            padding-left: 30px;
+        }
+
+        .credit-info-section .glance-box li,
+        .credit-info-section .big-list li,
+        .credit-info-section .two-columns li {
+            font-size: 20px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .credit-info-section .page-box {
+            background: #fff;
+            border: 1px solid #e1e1e8;
+            border-radius: 24px;
+            padding: 30px 38px;
+            margin-bottom: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.03);
+        }
+
+        .credit-info-section .page-box h2 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .credit-info-section .page-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 80px;
+        }
+
+        .credit-info-section .page-links div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .credit-info-section .page-links a {
+            color: #3673d1;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 4px 0;
+        }
+
+        .credit-info-section .page-links a:hover {
+            text-decoration: underline;
+        }
+
+        .credit-info-section .content-section {
+            margin-bottom: 55px;
+            scroll-margin-top: 30px;
+        }
+
+        .credit-info-section .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin: 25px 0 30px;
+        }
+
+        .credit-info-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        .credit-info-section th {
+            text-align: left;
+            color: #111827;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 16px 22px;
+            border-bottom: 1px solid #dddde6;
+        }
+
+        .credit-info-section td {
+            font-size: 19px;
+            padding: 17px 22px;
+            border-bottom: 1px solid #dddde6;
+            vertical-align: top;
+        }
+
+        .credit-info-section td:first-child {
+            width: 20%;
+        }
+
+        .credit-info-section .tip-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: linear-gradient(110deg, #e0e8ff, #eee9ff);
+            border-radius: 20px;
+            padding: 22px 28px;
+            margin-top: 25px;
+        }
+
+        .credit-info-section .tip-box span {
+            font-size: 25px;
+        }
+
+        .credit-info-section .tip-box p {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .back-to-top-wrap {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin: 28px 0 48px;
+        }
+
+        .back-to-top {
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            border-radius: 24px;
+            padding: 12px 38px;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+        }
+
+        @media (max-width: 900px) {
+            .credit-info-section {
+                padding: 20px 15px 60px;
+            }
+
+            .credit-info-section h1 { font-size: 27px; }
+            .credit-info-section h2 { font-size: 25px; }
+
+            .credit-info-section p,
+            .credit-info-section .glance-box li,
+            .credit-info-section .big-list li,
+            .credit-info-section .two-columns li,
+            .credit-info-section .page-links a {
+                font-size: 18px;
+            }
+
+            .credit-info-section .two-columns {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .credit-info-section .page-links {
+                gap: 5px 30px;
+            }
+
+            .credit-info-section th,
+            .credit-info-section td {
+                font-size: 15px;
+                padding: 13px 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .credit-info-section h1 { font-size: 23px; }
+            .credit-info-section h2 { font-size: 22px; }
+            .credit-info-section p { font-size: 17px; }
+
+            .credit-info-section .glance-box,
+            .credit-info-section .page-box {
+                padding: 22px 20px;
+                border-radius: 18px;
+            }
+
+            .credit-info-section .glance-box li,
+            .credit-info-section .big-list li,
+            .credit-info-section .two-columns li,
+            .credit-info-section .page-links a {
+                font-size: 17px;
+            }
+
+            .credit-info-section .page-links {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .credit-info-section .content-section {
+                margin-bottom: 40px;
+            }
+
+            .credit-info-section table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .credit-info-section th,
+            .credit-info-section td {
+                font-size: 15px;
+            }
+
+            .credit-info-section .tip-box {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+<style>
+/* FINAL MEDIUM SIZE OVERRIDE FOR INFORMATION SECTION */
+.credit-info-section{padding:20px 7% 70px!important}
+.credit-info-section .container{max-width:1180px!important;margin:0 auto!important}
+.credit-info-section h1{font-size:26px!important;line-height:1.35!important;margin:0 0 22px!important}
+.credit-info-section h2{font-size:22px!important;line-height:1.35!important;margin:0 0 16px!important}
+.credit-info-section h3{font-size:18px!important;margin:0 0 12px!important}
+.credit-info-section p{font-size:16px!important;line-height:1.65!important;margin:0 0 16px!important}
+.credit-info-section .glance-box,.credit-info-section .page-box{padding:24px 28px!important;border-radius:20px!important;margin-bottom:30px!important}
+.credit-info-section .glance-box h2,.credit-info-section .page-box h2{font-size:17px!important;margin-bottom:14px!important}
+.credit-info-section .glance-box li,.credit-info-section .big-list li,.credit-info-section .two-columns li{font-size:16px!important;line-height:1.6!important;margin-bottom:9px!important}
+.credit-info-section .page-links{gap:4px 55px!important}
+.credit-info-section .page-links a{font-size:16px!important;padding:4px 0!important}
+.credit-info-section .content-section{margin-bottom:38px!important}
+.credit-info-section .two-columns{gap:50px!important;margin:20px 0 24px!important}
+.credit-info-section th{font-size:15px!important;padding:13px 16px!important}
+.credit-info-section td{font-size:16px!important;padding:13px 16px!important}
+.credit-info-section .tip-box{padding:18px 22px!important;border-radius:18px!important}
+.credit-info-section .tip-box span{font-size:21px!important}
+.credit-info-section .tip-box p{font-size:16px!important}
+@media(max-width:900px){.credit-info-section{padding:18px 20px 55px!important}.credit-info-section h1{font-size:23px!important}.credit-info-section h2{font-size:20px!important}.credit-info-section p,.credit-info-section .glance-box li,.credit-info-section .big-list li,.credit-info-section .two-columns li,.credit-info-section .page-links a{font-size:15px!important}}
+@media(max-width:600px){.credit-info-section{padding:15px 14px 45px!important}.credit-info-section h1{font-size:20px!important}.credit-info-section h2{font-size:18px!important}.credit-info-section h3{font-size:17px!important}.credit-info-section p,.credit-info-section .glance-box li,.credit-info-section .big-list li,.credit-info-section .two-columns li,.credit-info-section .page-links a{font-size:15px!important}.credit-info-section .glance-box,.credit-info-section .page-box{padding:20px 18px!important}.credit-info-section .page-links,.credit-info-section .two-columns{grid-template-columns:1fr!important}.credit-info-section .two-columns{gap:24px!important}}
+</style>
+
+<style>
+/* =========================================================
+   HERO CONTACT / QUICK APPLICATION CARD
+   Added from contact.html design and integrated into the hero
+   ========================================================= */
+.hero-content-wrap{
+    width:100%;
+    max-width:1500px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(400px, 450px);
+    column-gap:42px;
+    align-items:start;
+}
+.hero-copy{min-width:0;}
+.hero-contact-card{
+    width:100%;
+    max-width:450px;
+    margin-top:72px;
+    background:#fff;
+    border-radius:24px;
+    padding:28px 24px;
+    box-shadow:0 18px 50px rgba(37,52,100,.16);
+    position:relative;
+    border:1px solid rgba(226,232,240,.9);
+}
+.hero-contact-card .contact-close{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:32px;
+    height:32px;
+    border:0;
+    border-radius:50%;
+    background:#f5f6fa;
+    color:#a0a0a0;
+    font-size:17px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.2s;
+}
+.hero-contact-card .contact-close:hover{background:#eceef5;color:#4a22b5;transform:rotate(90deg);}
+.quick-badge{
+    display:inline-flex;
+    align-items:center;
+    background:#f0edff;
+    color:#4a22b5;
+    font-size:11px;
+    font-weight:700;
+    padding:7px 14px;
+    border:1px solid #ddd6fe;
+    border-radius:20px;
+    letter-spacing:.6px;
+    margin-bottom:16px;
+}
+.quick-badge .badge-icon{margin-right:6px;}
+.hero-contact-card h2{
+    color:#0c1020;
+    font-size:25px;
+    font-weight:800;
+    line-height:1.25;
+    margin:0 40px 6px 0;
+}
+.hero-contact-card .contact-sub-header{
+    color:#7f8c8d;
+    font-size:13px;
+    margin-bottom:22px;
+}
+.hero-contact-card .contact-sub-header strong{color:#0c1020;font-weight:700;}
+.quick-form-group{margin-bottom:15px;}
+.quick-form-group label{
+    display:block;
+    color:#0c1020;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+.quick-form-group input,
+.quick-form-group select{
+    width:100%;
+    height:49px;
+    padding:0 15px;
+    border:1px solid #e2e8f0;
+    background:#f4f6fd;
+    border-radius:12px;
+    font-size:14px;
+    color:#334155;
+    outline:none;
+    transition:.2s ease;
+}
+.quick-form-group input::placeholder{color:#94a3b8;}
+.quick-form-group input:focus,
+.quick-form-group select:focus{
+    border-color:#4a22b5;
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(74,34,181,.08);
+}
+.quick-form-group select{
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    background-size:16px;
+    padding-right:42px;
+}
+.quick-terms{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:17px 0 20px;
+}
+.quick-terms input[type="checkbox"]{
+    width:21px;
+    height:21px;
+    margin:2px 0 0;
+    flex:0 0 auto;
+    accent-color:#4a22b5;
+    cursor:pointer;
+}
+.quick-terms label{
+    color:#64748b;
+    font-size:12px;
+    line-height:1.5;
+    cursor:pointer;
+}
+.quick-terms a{color:#3730a3;text-decoration:underline;font-weight:600;}
+.quick-submit{
+    width:100%;
+    min-height:50px;
+    background:linear-gradient(90deg,#4d66eb,#5a38d7);
+    color:#fff;
+    border:0;
+    padding:14px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    transition:.2s;
+}
+.quick-submit:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(77,102,235,.25);}
+.quick-success{
+    display:none;
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:#ecfdf5;
+    border:1px solid #a7f3d0;
+    color:#047857;
+    font-size:12px;
+    text-align:center;
+}
+.quick-success.show{display:block;}
+
+/* Keep the original hero content and the new contact card side-by-side */
+@media (max-width:1150px){
+    .hero-content-wrap{grid-template-columns:minmax(0,1fr) 390px;column-gap:28px;}
+    .hero-contact-card{max-width:390px;margin-top:70px;}
+    .hero-contact-card h2{font-size:22px;}
+}
+@media (max-width:850px){
+    .hero-content-wrap{grid-template-columns:1fr;gap:35px;}
+    .hero-contact-card{max-width:520px;margin:0 auto;}
+    .hero-copy{width:100%;}
+}
+@media (max-width:500px){
+    .hero-contact-card{padding:24px 18px;border-radius:20px;}
+    .hero-contact-card h2{font-size:20px;}
+    .quick-form-group input,.quick-form-group select{height:47px;}
+}
+</style>
+
+
+<style id="final-footer-gap-fix">
+/* FINAL FOOTER GAP FIX */
+.credit-info-section {
+    padding-bottom: 18px !important;
+}
+.credit-info-section .content-section:last-child {
+    margin-bottom: 12px !important;
+}
+.back-to-top-wrap {
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+}
+.site-footer {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+}
+@media (max-width: 600px) {
+    .credit-info-section { padding-bottom: 14px !important; }
+    .back-to-top-wrap { margin-top: 10px !important; margin-bottom: 10px !important; }
+    .site-footer { margin-top: 0 !important; padding-top: 22px !important; }
+}
+</style>
+
+<style id="international-polish">
+
+/* =========================================================
+   INTERNATIONAL POLISH — VISUAL UPGRADE ONLY
+   Keeps the existing layout/content and improves finish.
+========================================================= */
+:root{
+  --premium-blue:#3157d5;
+  --premium-purple:#6d45d9;
+  --ink:#111827;
+  --muted:#667085;
+  --soft:#eef4ff;
+  --line:rgba(17,24,39,.09);
+  --shadow:0 18px 50px rgba(35,55,105,.10);
+}
+body{
+  background:
+    radial-gradient(circle at 8% 8%,rgba(112,151,255,.13),transparent 26%),
+    radial-gradient(circle at 92% 18%,rgba(163,113,255,.10),transparent 24%),
+    #f1f6ff;
+  color:var(--ink);
+}
+.header{
+  min-height:78px;
+  padding:13px 4.5%;
+  border-bottom:1px solid rgba(17,24,39,.055);
+  box-shadow:0 5px 24px rgba(30,45,80,.05);
+  backdrop-filter:blur(10px);
+}
+.logo-image{filter:drop-shadow(0 5px 10px rgba(80,65,180,.14));}
+.logo-text{letter-spacing:-.4px;}
+.navbar a{
+  position:relative;
+  padding:8px 2px;
+  font-weight:600;
+  color:#303642;
+}
+.navbar a::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:2px;
+  border-radius:9px;
+  background:linear-gradient(90deg,var(--premium-blue),var(--premium-purple));
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:.25s ease;
+}
+.navbar a:hover::after{transform:scaleX(1);}
+.sidebox{
+  box-shadow:0 8px 20px rgba(105,72,205,.18);
+  border-color:rgba(49,87,213,.25);
+}
+.hero{
+  min-height:760px;
+  padding-top:74px;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  width:430px;height:430px;
+  right:-160px;top:30px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(93,155,255,.15),rgba(93,155,255,0) 68%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  left:-130px;bottom:20px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(145,91,235,.10),rgba(145,91,235,0) 68%);
+  pointer-events:none;
+}
+.connect{
+  box-shadow:0 7px 18px rgba(90,70,170,.08);
+  backdrop-filter:blur(6px);
+}
+.hero-title{
+  letter-spacing:-2px;
+  text-shadow:0 4px 24px rgba(31,41,55,.04);
+}
+.hero-title span{
+  background:linear-gradient(90deg,#3e92f4,#7250dc);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-description{color:#667085;max-width:760px;}
+.find-button,.browse-button{
+  box-shadow:0 10px 22px rgba(49,87,213,.12);
+}
+.find-button{
+  background:linear-gradient(135deg,#159fe9,#3157d5 65%,#6047cf);
+}
+.browse-button{background:rgba(255,255,255,.78);}
+.hero-contact-card{
+  box-shadow:0 24px 70px rgba(34,49,92,.16),0 3px 12px rgba(34,49,92,.06)!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  backdrop-filter:blur(12px);
+}
+.category-bar{
+  min-height:86px;
+  background:linear-gradient(90deg,#0c1221,#161b2d 50%,#0c1221);
+  box-shadow:0 -8px 30px rgba(16,24,40,.08),0 8px 30px rgba(16,24,40,.08);
+}
+.category{
+  border-color:rgba(255,255,255,.13);
+  background:rgba(255,255,255,.045);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.category.active{
+  background:linear-gradient(135deg,#159fe9,#3157d5);
+  box-shadow:0 8px 22px rgba(49,87,213,.30);
+}
+.results-area{padding-top:38px;}
+.filter-wrapper{
+  border:1px solid rgba(17,24,39,.06);
+  box-shadow:var(--shadow);
+}
+.search-box{box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+.apply-button{
+  background:linear-gradient(135deg,#3157d5,#5037bd);
+  box-shadow:0 10px 22px rgba(49,87,213,.18);
+}
+.credit-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(17,24,39,.055);
+  box-shadow:0 12px 34px rgba(31,46,86,.08);
+}
+.credit-card::before{
+  content:"";
+  position:absolute;
+  width:170px;height:170px;
+  right:-90px;top:-90px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(92,117,255,.10),transparent 68%);
+  pointer-events:none;
+}
+.credit-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 45px rgba(31,46,86,.13);
+}
+.card-image{filter:drop-shadow(0 12px 16px rgba(26,36,65,.10));transition:.3s ease;}
+.credit-card:hover .card-image{transform:translateY(-3px) scale(1.015);}
+.benefit{background:#f7f9ff;border-color:rgba(49,87,213,.14);}
+.apply-now{
+  background:linear-gradient(135deg,#6c34f0,#4d45d6);
+  box-shadow:0 10px 20px rgba(108,52,240,.18);
+}
+.details-button{box-shadow:0 6px 16px rgba(96,54,168,.08);}
+.credit-info-section{padding-bottom:34px!important;}
+.credit-info-section .page-box,
+.credit-info-section .glance-box{
+  box-shadow:0 14px 38px rgba(31,46,86,.055);
+}
+.credit-info-section .page-box{border-color:rgba(17,24,39,.07);}
+.credit-info-section .tip-box{box-shadow:0 10px 28px rgba(49,87,213,.06);}
+/* Keep the requested compact gap above the footer. */
+.back-to-top-wrap{margin-bottom:18px!important;}
+.site-footer{
+  margin-top:0!important;
+  border-top:1px solid rgba(17,24,39,.07)!important;
+  box-shadow:0 -8px 28px rgba(31,46,86,.045);
+}
+.footer-inner{max-width:1240px!important;}
+.footer-brand-title{letter-spacing:-.4px;}
+.footer-logo-image{filter:drop-shadow(0 6px 12px rgba(80,65,180,.13));}
+.footer-column a{transition:.2s ease;}
+.footer-column a:hover{transform:translateX(3px);}
+.footer-bottom{border-top-color:rgba(17,24,39,.07)!important;}
+@media(max-width:850px){
+  .hero{min-height:auto;padding-top:58px;}
+  .hero-title{letter-spacing:-1.2px;}
+  .credit-info-section{padding-bottom:22px!important;}
+}
+
+</style>
+
+<style id="premium-international-upgrade">
+/* =========================================================
+   PREMIUM INTERNATIONAL VISUAL UPGRADE
+   Keeps the existing layout/functionality intact.
+   ========================================================= */
+:root{
+  --premium-ink:#101426;
+  --premium-muted:#667085;
+  --premium-purple:#6756e8;
+  --premium-blue:#3b82f6;
+  --premium-soft:#f6f8ff;
+  --premium-border:rgba(103,86,232,.12);
+  --premium-shadow:0 18px 55px rgba(38,45,90,.10);
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--premium-ink);
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Logo: visually removes a white rectangular background on non-white surfaces. */
+.logo-image,
+.footer-logo-image{
+  background:transparent!important;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 7px 15px rgba(67,55,170,.14));
+  transition:transform .28s ease,filter .28s ease;
+}
+.logo-image:hover,
+.footer-logo-image:hover{
+  transform:translateY(-2px) scale(1.035);
+  filter:drop-shadow(0 10px 20px rgba(67,55,170,.20));
+}
+
+.logo-text,.footer-brand-title{
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  letter-spacing:-.035em;
+}
+
+.header{
+  box-shadow:0 1px 0 rgba(15,23,42,.05),0 8px 30px rgba(30,41,90,.035);
+  backdrop-filter:blur(12px);
+}
+.navbar a{
+  position:relative;
+  font-weight:600;
+  transition:color .22s ease,transform .22s ease;
+}
+.navbar a::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-8px;
+  height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--premium-purple),var(--premium-blue));
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .22s ease;
+}
+.navbar a:hover{transform:translateY(-1px);}
+.navbar a:hover::after{transform:scaleX(1);}
+
+.sidebox{
+  box-shadow:0 8px 22px rgba(103,86,232,.14);
+}
+
+.hero{
+  background:
+    radial-gradient(circle at 82% 15%,rgba(126,102,255,.11),transparent 28%),
+    radial-gradient(circle at 12% 72%,rgba(59,130,246,.08),transparent 25%),
+    linear-gradient(180deg,#f7f9ff 0%,#f1f6ff 58%,#f4f7ff 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:-170px;top:110px;
+  border:1px solid rgba(103,86,232,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(103,86,232,.025),0 0 0 75px rgba(103,86,232,.018);
+  pointer-events:none;
+}
+.connect{
+  box-shadow:0 8px 24px rgba(103,86,232,.08);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.hero-title{
+  font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-weight:850;
+  letter-spacing:-.045em;
+}
+.hero-title span{
+  background:linear-gradient(90deg,#3b82f6 0%,#7357e8 55%,#8b5cf6 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-description{color:#667085;}
+.find-button,.browse-button{
+  box-shadow:0 10px 24px rgba(42,74,180,.10);
+  font-weight:700;
+}
+.find-button{
+  background:linear-gradient(135deg,#1da9ff,#5960ee 72%,#704eea);
+}
+.browse-button{background:rgba(255,255,255,.82);}
+.find-button:hover,.browse-button:hover{box-shadow:0 14px 30px rgba(42,74,180,.16);}
+
+.category-bar{
+  box-shadow:0 -1px 0 rgba(255,255,255,.08),0 10px 35px rgba(0,0,0,.08);
+}
+.category{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 15px rgba(0,0,0,.08);
+  font-weight:600;
+}
+.category.active{
+  background:linear-gradient(135deg,#119cf0,#6756e8);
+  box-shadow:0 8px 20px rgba(30,115,230,.25);
+}
+
+.results-area,.credit-info-section{
+  background:
+    radial-gradient(circle at 92% 8%,rgba(103,86,232,.045),transparent 23%),
+    #f1f6ff;
+}
+.filter-wrapper{
+  border:1px solid rgba(103,86,232,.08);
+  box-shadow:0 12px 36px rgba(37,48,92,.075);
+}
+.search-box:focus-within{
+  border-color:rgba(103,86,232,.38);
+  box-shadow:0 0 0 4px rgba(103,86,232,.07);
+}
+.apply-button{
+  background:linear-gradient(135deg,#2d62df,#4c3bb9);
+  box-shadow:0 10px 24px rgba(58,64,185,.20);
+}
+
+.credit-card{
+  border:1px solid rgba(103,86,232,.07);
+  box-shadow:0 12px 34px rgba(34,44,90,.07);
+  position:relative;
+  overflow:hidden;
+}
+.credit-card::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,#36a8ff,#6a57e8,#9a67f6);
+  opacity:.82;
+}
+.credit-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 48px rgba(34,44,90,.13);
+  border-color:rgba(103,86,232,.15);
+}
+.card-image{filter:drop-shadow(0 12px 18px rgba(25,35,75,.12));}
+.card-title{letter-spacing:-.025em;}
+.benefit{background:linear-gradient(180deg,#fff,#f5f7ff);border-color:#e3e7f4;}
+.card-description{box-shadow:inset 0 1px 0 rgba(255,255,255,.55);}
+.apply-now{
+  background:linear-gradient(135deg,#7047ef,#4c35c9);
+  box-shadow:0 9px 22px rgba(92,53,205,.20);
+}
+.apply-now:hover{box-shadow:0 13px 28px rgba(92,53,205,.28);}
+
+.credit-info-section .page-box,
+.credit-info-section .glance-box{
+  box-shadow:0 12px 35px rgba(34,44,90,.055);
+}
+.credit-info-section .page-box{
+  border-color:rgba(103,86,232,.09);
+}
+.credit-info-section h1,
+.credit-info-section h2,
+.credit-info-section h3{
+  letter-spacing:-.025em;
+}
+.credit-info-section a{transition:color .2s ease,transform .2s ease;}
+.credit-info-section a:hover{color:#5b4bd8;}
+
+/* Keep the already-correct compact footer, just give it a more premium finish. */
+.site-footer{
+  border-top:1px solid rgba(103,86,232,.10)!important;
+  box-shadow:0 -10px 35px rgba(33,43,82,.045);
+}
+.footer-top{gap:42px!important;}
+.footer-column a,.footer-intro{transition:color .2s ease,transform .2s ease;}
+.footer-column a:hover{transform:translateX(2px);}
+.footer-bottom{border-top-color:rgba(15,23,42,.08)!important;}
+
+@media(max-width:850px){
+  .hero::before{display:none;}
+  .hero-title{letter-spacing:-.035em;}
+  .credit-card:hover{transform:translateY(-3px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <img
+        class="logo-image"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmAaOVFUlJ1iL_dijYpLqK_EesUdevpsKhXDMietheOg&s=10"
+        alt="My Silah Logo"
+    >
+
+    <div class="logo-text">
+        My Silah
+    </div>
+
+    <nav class="navbar">
+        <a href="https://mysilah.ae/">Home</a>
+        <a href="https://mysilah.ae/#agents">Agents</a>
+        <a href="https://mysilah.ae/#agencies">Partner Agencies</a>
+        <a href="https://mysilah.ae/#features">Banks &amp; FIs</a>
+        <a href="https://mysilah.ae/credit-cards-in-uae">Services</a>
+        <a href="https://mysilah.ae/personal-loans-in-uae">Personal Loans</a>
+        <a href="#contactBox" id="contactNav">Contact</a>
+        <a href="https://app.mysilah.ae/login/">Sign in</a>
+    </nav>
+
+    <button class="sidebox" id="getStartedButton" type="button">
+        Get started
+    </button>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content-wrap">
+        <div class="hero-copy">
+            <div class="connect">
+                <b>Connect · Empower · Grow</b>
+            </div>
+
+            <div class="hero-title">
+                Compare the Best<br>
+                Credit Cards in UAE<br>
+                2026.
+                <span>
+                    Cashback,<br>
+                    Travel and Islamic<br>
+                    Cards Online.
+                </span>
+            </div>
+
+            <div class="hero-description">
+                Tell us your salary and spending habits once, and MySilah <br>
+                compares every credit card in UAE from every major bank <br>
+                to hand you the single match worth applying for.
+            </div>
+
+            <div class="hero-buttons">
+                <button class="find-button" id="findButton" type="button">Find my match</button>
+                <button class="browse-button" id="browseButton" type="button">Browse All Cards</button>
+            </div>
+
+            <div class="hero-line"></div>
+
+            <div class="statistics">
+                <span>183</span>
+                <span>24</span>
+                <span>2min</span>
+            </div>
+
+            <div class="statistics-labels">
+                <span>Cards Compared</span>
+                <span>UAE Banks</span>
+                <span>To your match</span>
+            </div>
+        </div>
+
+        <!-- Contact / Quick Application box based on contact.html -->
+        <div class="hero-contact-card" id="contactBox">
+            <button class="contact-close" id="contactClose" type="button" aria-label="Close contact box">&times;</button>
+
+            <div class="quick-badge"><span class="badge-icon">🧳</span> QUICK APPLICATION</div>
+            <h2>CBD Super Saver Credit Card</h2>
+            <div class="contact-sub-header">Issued by <strong>Commercial Bank of Dubai</strong></div>
+
+            <form id="quickApplicationForm">
+                <div class="quick-form-group">
+                    <label for="quickName">Full Name (as per Emirates ID)</label>
+                    <input id="quickName" type="text" placeholder="e.g. Ahmed Al Mansoori" required>
+                </div>
+
+                <div class="quick-form-group">
+                    <label for="quickMobile">Mobile Number</label>
+                    <input id="quickMobile" type="tel" placeholder="+971 5X XXX XXXX" required>
+                </div>
+
+                <div class="quick-form-group">
+                    <label for="quickEmail">Email Address</label>
+                    <input id="quickEmail" type="email" placeholder="you@email.com" required>
+                </div>
+
+                <div class="quick-form-group">
+                    <label for="quickSalary">Monthly Salary (AED)</label>
+                    <select id="quickSalary" required>
+                        <option value="" disabled selected hidden>Select range</option>
+                        <option>Below AED 5,000</option>
+                        <option>AED 5,000 - AED 10,000</option>
+                        <option>AED 10,000 - AED 20,000</option>
+                        <option>AED 20,000+</option>
+                    </select>
+                </div>
+
+                <div class="quick-form-group">
+                    <label for="quickEmirate">Emirate of Residence</label>
+                    <select id="quickEmirate" required>
+                        <option value="" disabled selected hidden>Select emirate</option>
+                        <option>Dubai</option>
+                        <option>Abu Dhabi</option>
+                        <option>Sharjah</option>
+                        <option>Ajman</option>
+                        <option>Umm Al Quwain</option>
+                        <option>Ras Al Khaimah</option>
+                        <option>Fujairah</option>
+                    </select>
+                </div>
+
+                <div class="quick-terms">
+                    <input id="quickPrivacy" type="checkbox" required>
+                    <label for="quickPrivacy">
+                        I agree that MySilah may share my details with the relevant partners and financial institutions for follow up regarding my enquiry. I accept the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="quick-submit">Submit Application <span>&rarr;</span></button>
+                <div class="quick-success" id="quickSuccess">Application form submitted successfully (demo).</div>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORY BAR
+========================= -->
+
+<section class="category-bar">
+
+    <button class="category active">
+        All Matches · 20
+    </button>
+
+    <button class="category">
+        ✈️ Travel Miles
+    </button>
+
+    <button class="category">
+        🆓 Zero Fees
+    </button>
+
+    <button class="category">
+        🛍️ Shopping
+    </button>
+
+    <button class="category">
+        🏆 Premium
+    </button>
+
+    <button class="category">
+        💰 Cash back
+    </button>
+
+    <button class="category">
+        ☪️ Islamic
+    </button>
+
+</section>
+
+
+<!-- =========================
+     RESULTS
+========================= -->
+
+<section class="results-area" id="resultsArea">
+
+    <div class="results-layout">
+
+        <!-- FILTER -->
+
+        <aside class="filter-wrapper">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="cardSearch"
+                    placeholder="Search cards..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="filter-scroll">
+
+                <!-- BANK -->
+
+                <div class="filter-section">
+
+                    <div class="filter-title">
+                        BANK
+                    </div>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Emirates NBD">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">Emirates NBD</span>
+                        <span class="count">35</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="First Abu Dhabi Bank">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">First Abu Dhabi Bank</span>
+                        <span class="count">24</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="ADIB">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">ADIB</span>
+                        <span class="count">18</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Emirates Islamic Bank">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">Emirates Islamic Bank</span>
+                        <span class="count">17</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Dubai Islamic Bank">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">Dubai Islamic Bank</span>
+                        <span class="count">13</span>
+                    </label>
+
+                    <div class="more">
+                        + 20 more
+                    </div>
+
+                </div>
+
+
+                <!-- SPEND CATEGORY -->
+
+                <div class="filter-section">
+
+                    <div class="filter-title">
+                        SPEND CATEGORY
+                    </div>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Dining & Food Delivery">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🍴 Dining &amp; Food Delivery</span>
+                        <span class="count">188</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Domestic Spend">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">💳 Domestic Spend</span>
+                        <span class="count">2</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Education Fee">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🎓 Education Fee</span>
+                        <span class="count">9</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Groceries">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🛒 Groceries</span>
+                        <span class="count">145</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="International Spend">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🌍 International Spend</span>
+                        <span class="count">186</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Online Shopping">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🛍️ Online Shopping</span>
+                        <span class="count">14</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Rewards Point">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">💳 Rewards Point</span>
+                        <span class="count">8</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Salik & Parking">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">🛣️ Salik &amp; Parking</span>
+                        <span class="count">1</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Fuel">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">⛽ Fuel</span>
+                        <span class="count">2</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Utilities & Telecom">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">💡 Utilities &amp; Telecom</span>
+                        <span class="count">1</span>
+                    </label>
+
+                </div>
+
+
+                <!-- ANNUAL FEE -->
+
+                <div class="filter-section">
+
+                    <div class="filter-title">
+                        ANNUAL FEE
+                    </div>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Free forever">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">Free forever</span>
+                        <span class="count">88</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="Up to AED 500">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">Up to AED 500</span>
+                        <span class="count">3</span>
+                    </label>
+
+                    <label class="filter-item">
+                        <input type="checkbox" value="AED 500–1,500">
+                        <span class="custom-checkbox"></span>
+                        <span class="item-name">AED 500–1,500</span>
+                        <span class="count">2</span>
+                    </label>
+
+                </div>
+
+
+                <!-- SALARY -->
+
+                <div class="salary-section">
+
+                    <div class="filter-title">
+                        MIN. SALARY (AED/MO)
+                    </div>
+
+                    <input
+                        type="range"
+                        class="salary-slider"
+                        id="salarySlider"
+                        min="3000"
+                        max="50000"
+                        value="50000"
+                    >
+
+                    <div class="salary-values">
+                        <span>3,000</span>
+                        <span id="salaryValue">50,000</span>
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="apply-button"
+                    id="applyButton"
+                    type="button"
+                >
+                    Apply Filters
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CARDS AREA -->
+
+        <main class="cards-area">
+
+            <div class="cards-heading">
+
+                💳 Compare All Credit Cards
+
+                <span class="card-count" id="cardCount">
+                    20
+                </span>
+
+            </div>
+
+
+            <div class="cards-container">
+
+
+                <!-- CARD 1 -->
+                <article class="credit-card"
+                    data-bank="First Abu Dhabi Bank"
+                    data-category="Groceries Dining & Food Delivery International Spend">
+
+                    <img src="DubaiFirst-Low-Rate-Credit-Card.avif"
+                        class="card-image"
+                        alt="FAB Cashback"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">FAB CASHBACK</div>
+
+                    <div class="card-bank">
+                        First Abu Dhabi Bank
+                    </div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛒 5% Groceries</span>
+                        <span class="benefit">🍽️ 3% Dining &amp; Food Delivery</span>
+                        <span class="benefit">🌍 2% International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.99%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🤝 Entry-tier SHARE rewards card,
+                        free for life, no salary transfer required.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="credit-card"
+                    data-bank="First Abu Dhabi Bank"
+                    data-category="Groceries Dining & Food Delivery International Spend">
+
+                    <img src="DubaiFirst-Cashback-Credit-Card.avif"
+                        class="card-image"
+                        alt="FAB Cashback"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">FAB CASHBACK</div>
+
+                    <div class="card-bank">
+                        First Abu Dhabi Bank
+                    </div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛒 5% Groceries</span>
+                        <span class="benefit">🍽️ 3% Dining &amp; Food Delivery</span>
+                        <span class="benefit">🌍 2% International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.99%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🤝 Entry-tier SHARE rewards card,
+                        free for life, no salary transfer required.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="credit-card"
+                    data-bank="First Abu Dhabi Bank"
+                    data-category="Groceries Dining & Food Delivery International Spend">
+
+                    <img src="117d9cc009a65484.webp"
+                        class="card-image"
+                        alt="FAB Cashback"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">FAB CASHBACK</div>
+
+                    <div class="card-bank">First Abu Dhabi Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛒 5% Groceries</span>
+                        <span class="benefit">🍽️ 3% Dining &amp; Food Delivery</span>
+                        <span class="benefit">🌍 2% International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.99%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🤝 Entry-tier SHARE rewards card,
+                        free for life, no salary transfer required.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+                <article class="credit-card"
+                    data-bank="First Abu Dhabi Bank"
+                    data-category="Groceries Dining & Food Delivery International Spend">
+
+                    <img src="cbd-al-islami-visa-super-saver.webp"
+                        class="card-image"
+                        alt="FAB Cashback"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">FAB CASHBACK</div>
+
+                    <div class="card-bank">First Abu Dhabi Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛒 5% Groceries</span>
+                        <span class="benefit">🍽️ 3% Dining &amp; Food Delivery</span>
+                        <span class="benefit">🌍 2% International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.99%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🤝 Entry-tier SHARE rewards card,
+                        free for life, no salary transfer required.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 5 -->
+                <article class="credit-card"
+                    data-bank="Emirates NBD"
+                    data-category="Shopping Groceries International Spend">
+
+                    <img src="cbd-super-saver.webp"
+                        class="card-image"
+                        alt="Emirates NBD Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ENBD SHOPPER</div>
+
+                    <div class="card-bank">Emirates NBD</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛍️ 5% Shopping</span>
+                        <span class="benefit">🛒 3% Groceries</span>
+                        <span class="benefit">🌍 2% International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.75%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Yes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🛍️ A practical card for everyday shopping
+                        and household spending.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 6 -->
+                <article class="credit-card"
+                    data-bank="Emirates NBD"
+                    data-category="Travel Miles International Spend">
+
+                    <img src="cbd-one-card.webp"
+                        class="card-image"
+                        alt="Travel Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ENBD TRAVEL</div>
+
+                    <div class="card-bank">Emirates NBD</div>
+
+                    <div class="benefits">
+                        <span class="benefit">✈️ Travel Miles</span>
+                        <span class="benefit">🌍 International Spend</span>
+                        <span class="benefit">🏨 Hotel Rewards</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.50%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Yes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 8,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        ✈️ Designed for frequent travellers
+                        looking for useful travel rewards.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 7 -->
+                <article class="credit-card"
+                    data-bank="ADIB"
+                    data-category="Islamic Rewards Point Groceries">
+
+                    <img src="cbd-smiles-signature.webp"
+                        class="card-image"
+                        alt="ADIB Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ADIB REWARDS</div>
+
+                    <div class="card-bank">ADIB</div>
+
+                    <div class="benefits">
+                        <span class="benefit">☪️ Islamic</span>
+                        <span class="benefit">💳 Rewards Point</span>
+                        <span class="benefit">🛒 Groceries</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.25%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Free</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        ☪️ Shariah-compliant rewards option
+                        for everyday spending.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 8 -->
+                <article class="credit-card"
+                    data-bank="ADIB"
+                    data-category="Islamic Travel Miles International Spend">
+
+                    <img src="cbd-al-islami-visa-super-saver.webp"
+                        class="card-image"
+                        alt="ADIB Travel Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ADIB TRAVEL</div>
+
+                    <div class="card-bank">ADIB</div>
+
+                    <div class="benefits">
+                        <span class="benefit">☪️ Islamic</span>
+                        <span class="benefit">✈️ Travel Miles</span>
+                        <span class="benefit">🌍 International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.20%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Yes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 10,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        ✈️ Premium Islamic card with travel
+                        and international spending benefits.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 9 -->
+                <article class="credit-card"
+                    data-bank="Emirates Islamic Bank"
+                    data-category="Islamic Cash back Groceries">
+
+                    <img src="HSBC Emirates Skywards Infinite Credit Card.jpeg"
+                        class="card-image"
+                        alt="Emirates Islamic Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">EI CASHBACK</div>
+
+                    <div class="card-bank">Emirates Islamic Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">☪️ Islamic</span>
+                        <span class="benefit">💰 Cash back</span>
+                        <span class="benefit">🛒 Groceries</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.49%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Free</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        💰 Cashback-focused Islamic card
+                        for everyday purchases.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 10 -->
+                <article class="credit-card"
+                    data-bank="Emirates Islamic Bank"
+                    data-category="Islamic Shopping Rewards Point">
+
+                    <img src="HSBC Emirates Skywards Signature Credit Card.jpeg"
+                        class="card-image"
+                        alt="Emirates Islamic Shopping Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">EI SHOPPING</div>
+
+                    <div class="card-bank">Emirates Islamic Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛍️ Shopping</span>
+                        <span class="benefit">💳 Rewards Point</span>
+                        <span class="benefit">☪️ Islamic</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.45%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 7,500</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🛍️ Shopping rewards with an
+                        Islamic banking structure.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 11 -->
+                <article class="credit-card"
+                    data-bank="Dubai Islamic Bank"
+                    data-category="Islamic Travel Miles Rewards Point">
+
+                    <img src="Premier Credit Card.jpeg"
+                        class="card-image"
+                        alt="DIB Travel Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">DIB TRAVEL REWARDS</div>
+
+                    <div class="card-bank">Dubai Islamic Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">☪️ Islamic</span>
+                        <span class="benefit">✈️ Travel Miles</span>
+                        <span class="benefit">💳 Rewards Point</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.30%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Yes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 8,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        ✈️ Travel rewards combined with
+                        Shariah-compliant banking.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 12 -->
+                <article class="credit-card"
+                    data-bank="Dubai Islamic Bank"
+                    data-category="Islamic Groceries Dining & Food Delivery">
+
+                    <img src="Advance Credit Card.jpeg"
+                        class="card-image"
+                        alt="DIB Everyday Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">DIB EVERYDAY</div>
+
+                    <div class="card-bank">Dubai Islamic Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛒 Groceries</span>
+                        <span class="benefit">🍽️ Dining</span>
+                        <span class="benefit">☪️ Islamic</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.40%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Free</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🛒 Everyday spending card for
+                        groceries and dining.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 13 -->
+                <article class="credit-card"
+                    data-bank="Emirates NBD"
+                    data-category="Cash back Fuel Salik & Parking">
+
+                    <img src="Max Rewards Credit Card.jpeg"
+                        class="card-image"
+                        alt="ENBD Fuel Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ENBD FUEL</div>
+
+                    <div class="card-bank">Emirates NBD</div>
+
+                    <div class="benefits">
+                        <span class="benefit">⛽ Fuel</span>
+                        <span class="benefit">🛣️ Salik &amp; Parking</span>
+                        <span class="benefit">💰 Cash back</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.60%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Free</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 4,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        ⛽ Useful cashback benefits for
+                        motorists and daily commuters.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 14 -->
+                <article class="credit-card"
+                    data-bank="First Abu Dhabi Bank"
+                    data-category="Online Shopping Rewards Point">
+
+                    <img src="CITI-CASH-BACK-(World).png"
+                        class="card-image"
+                        alt="FAB Online Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">FAB ONLINE</div>
+
+                    <div class="card-bank">First Abu Dhabi Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🛍️ Online Shopping</span>
+                        <span class="benefit">💳 Rewards Point</span>
+                        <span class="benefit">🌍 International Spend</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.70%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 6,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🛍️ Online shopping rewards for
+                        frequent digital purchases.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 15 -->
+                <article class="credit-card"
+                    data-bank="ADIB"
+                    data-category="Islamic Education Fee Rewards Point">
+
+                    <img src="CITI-REWARDS-(World).png"
+                        class="card-image"
+                        alt="ADIB Education Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">ADIB EDUCATION</div>
+
+                    <div class="card-bank">ADIB</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🎓 Education Fee</span>
+                        <span class="benefit">💳 Rewards Point</span>
+                        <span class="benefit">☪️ Islamic</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.15%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Free</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Minimum Salary</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">AED 5,000</span>
+                        </div>
+                    </div>
+
+                    <div class="card-description">
+                        🎓 A practical option for education-related
+                        household spending.
+                    </div>
+
+                    <button class="apply-now" type="button">Apply Now</button>
+
+                    <div class="details-button">🧵 Untie the Details</div>
+
+                </article>
+
+
+                <!-- CARD 16 -->
+                <article class="credit-card"
+                    data-bank="Emirates Islamic Bank"
+                    data-category="Islamic Dining & Food Delivery Cash back">
+
+                    <img src="CITI-PRESTIGE-(World Elite).png"
+                        class="card-image"
+                        alt="EI Dining Card"
+                        onerror="this.style.display='none';">
+
+                    <div class="card-title">EI DINING</div>
+
+                    <div class="card-bank">Emirates Islamic Bank</div>
+
+                    <div class="benefits">
+                        <span class="benefit">🍽️ Dining</span>
+                        <span class="benefit">💰 Cash back</span>
+                        <span class="benefit">☪️ Islamic</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rate</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">3.35%/mo</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Annual Fee</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">Paid</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Salary Transfer</span>
+                            <span class="detail-line"></span>
+                            <span class="detail-value">No</span>
+                        </div>
+
+                        <div class="end"><span style="color: rgb(148, 146, 146);">Minimum Salary</span></div>
+                        <div class="li"></div>
+
+                        <div class="linewriting">AED 15000</div>
+
+                        <div class="greenbox">🤝 AED 350 joining bonus after AED 10,000 spend in 60 days.</div>
+
+                        <div class="applynow"><span style="color: white;">Apply Now</span></div>
+
+
+                        <div class="untie">🧵 Untie the Details</div>
+
+                        </article>
+
+
+                        <div class="more1">Show More 12 Cards</div>
+
+                        <div class="more2"></div>
+
+            </div><!-- /.cards-container -->
+
+            <div class="back-to-top-wrap">
+                <button class="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    ↑ Back to Top
+                </button>
+            </div>
+
+        </main><!-- /.cards-area -->
+    </div><!-- /.results-layout -->
+</section><!-- /.results-area -->
+
+<section class="credit-info-section">
+    <main class="container">
+        <!-- Main Heading -->
+        <h1>💳 Everything You Need to Know About Credit Cards in the UAE</h1>
+
+        <!-- At a Glance -->
+        <section class="glance-box">
+            <h2>AT A GLANCE</h2>
+
+            <ul>
+                <li>
+                    A credit card lets you borrow up to an approved limit and repay it later,
+                    interest free if you clear the balance in full each month.
+                </li>
+
+                <li>
+                    There are six main types of credit cards in the UAE:
+                    cashback, rewards, travel, Islamic, dining and fuel cards.
+                </li>
+
+                <li>
+                    Most banks require a minimum monthly salary of around AED 5,000,
+                    though premium cards ask for considerably more.
+                </li>
+
+                <li>
+                    Paying on time every month is one of the simplest ways to build
+                    a strong Al Etihad Credit Bureau score.
+                </li>
+
+                <li>
+                    MySilah compares real credit cards in the UAE, matched instantly
+                    to your salary and spending habits.
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- On This Page -->
+        <section class="page-box">
+
+            <h2>ON THIS PAGE</h2>
+
+            <div class="page-links">
+
+                <div>
+                    <a href="#features">Features and Benefits</a>
+                    <a href="#works">How a Credit Card Works</a>
+                    <a href="#pros">Pros and Cons</a>
+                    <a href="#choose">How to Choose</a>
+                    <a href="#mistakes">Common Mistakes</a>
+                </div>
+
+                <div>
+                    <a href="#types">Types of Credit Cards</a>
+                    <a href="#fees">Fees and Charges</a>
+                    <a href="#apply">Who Can Apply</a>
+                    <a href="#when">When to Apply</a>
+                    <a href="#faq">FAQs</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Types -->
+        <section id="types" class="content-section">
+
+            <h2>Types of Credit Cards Available in the UAE</h2>
+
+            <p>
+                Not every card is built the same way. Here's a quick rundown of
+                the main types you'll come across while comparing cards on this page.
+            </p>
+
+            <ul class="big-list">
+
+                <li>
+                    <strong>Cashback Credit Cards</strong> return a percentage of
+                    what you spend straight back onto your statement.
+                    The simplest type to understand and use.
+                </li>
+
+                <li>
+                    <strong>Rewards or Points Credit Cards</strong> earn points on
+                    your spend that you redeem for flights, vouchers or merchandise.
+                </li>
+
+                <li>
+                    <strong>Travel and Air Miles Credit Cards</strong> are built for
+                    frequent flyers, earning miles and often bundling in lounge access.
+                </li>
+
+                <li>
+                    <strong>Islamic (Shari'ah Compliant) Credit Cards</strong> run on
+                    a profit based structure such as Murabaha instead of interest.
+                </li>
+
+                <li>
+                    <strong>Dining Credit Cards</strong> concentrate their best rates
+                    on restaurants and food delivery apps.
+                </li>
+
+                <li>
+                    <strong>Fuel Credit Cards</strong> pay you back more at the pump,
+                    useful if you drive often.
+                </li>
+
+                <li>
+                    <strong>Zero Annual Fee Credit Cards</strong> cost nothing to hold
+                    each year, a sensible starting point for a first card.
+                </li>
+
+                <li>
+                    <strong>Balance Transfer Credit Cards</strong> let you move an
+                    outstanding balance from another card over at a reduced rate.
+                </li>
+
+                <li>
+                    <strong>School Fee Credit Cards</strong> treat education as its
+                    own reward category.
+                </li>
+
+                <li>
+                    <strong>Cinema and Entertainment Credit Cards</strong> often
+                    include Buy 1 Get 1 tickets at selected cinemas.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Who Can Apply -->
+        <section id="apply" class="content-section">
+
+            <h2>Who Can Apply, and What You'll Typically Need</h2>
+
+            <p>
+                Every bank sets its own criteria, but most UAE credit cards share
+                a similar baseline: you'll usually need to be at least 21 years old,
+                a UAE resident or national, in salaried or self employed work,
+                and earning a minimum monthly income that varies by card.
+            </p>
+
+            <div class="two-columns">
+
+                <div>
+                    <h3>If you're salaried</h3>
+
+                    <ul>
+                        <li>Emirates ID</li>
+                        <li>UAE residence visa (for expats)</li>
+                        <li>Passport copy</li>
+                        <li>Salary certificate or salary transfer letter</li>
+                        <li>Last 3 to 6 months' bank statements</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>If you're self employed</h3>
+
+                    <ul>
+                        <li>Emirates ID</li>
+                        <li>UAE residence visa (for expats)</li>
+                        <li>Passport copy</li>
+                        <li>Trade licence and company documents</li>
+                        <li>6 to 12 months' bank statements</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p>
+                You also don't have to move your salary to a bank to get a card there.
+                Most UAE banks approve applications based on your last 3 to 6 months
+                of bank statements instead of a salary transfer.
+            </p>
+
+            <p>
+                <strong>A few things that genuinely improve your approval odds:</strong>
+                keep every bill paid on or before the due date, pay in full whenever
+                you can, and try to keep your credit utilisation under roughly 30%.
+            </p>
+
+        </section>
+
+
+        <!-- Features -->
+        <section id="features" class="content-section">
+
+            <h2>Features and Benefits of a Credit Card in the UAE</h2>
+
+            <p>
+                A credit card gives you a spending limit set by your bank,
+                and you pay it back later instead of handing over cash on the spot.
+                Used properly, that simple idea comes with a handful of real advantages.
+            </p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>FEATURE</th>
+                        <th>WHAT IT ACTUALLY MEANS FOR YOU</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Everyday convenience</td>
+                        <td>
+                            One card covers groceries, fuel, bills and online shopping.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Travel value</td>
+                        <td>
+                            Many UAE cards bundle airport lounge access, air miles
+                            or hotel discounts.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Builds your credit history</td>
+                        <td>
+                            Paying on time, month after month, can strengthen
+                            your credit history.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Cashback and rewards</td>
+                        <td>
+                            A portion of what you spend often comes back as cashback,
+                            points or miles.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Purchase protection</td>
+                        <td>
+                            Many cards offer protection for eligible purchases.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- Category Table -->
+        <section class="content-section">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>CATEGORY</th>
+                        <th>BEST FOR</th>
+                        <th>TYPICAL BENEFIT</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Travel</td>
+                        <td>Frequent flyers</td>
+                        <td>Air miles and lounge access</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cashback</td>
+                        <td>Everyday spenders</td>
+                        <td>Money back on groceries, fuel and bills</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rewards</td>
+                        <td>Shoppers and lifestyle spenders</td>
+                        <td>Points redeemable for flights, hotels or vouchers</td>
+                    </tr>
+
+                    <tr>
+                        <td>Dining</td>
+                        <td>People who eat out often</td>
+                        <td>Cashback and discounts at restaurants</td>
+                    </tr>
+
+                    <tr>
+                        <td>Islamic</td>
+                        <td>Those who want Shari'ah compliant finance</td>
+                        <td>Profit based structure with no interest</td>
+                    </tr>
+
+                    <tr>
+                        <td>Zero fee</td>
+                        <td>First time cardholders</td>
+                        <td>No annual cost while you build your credit history</td>
+                    </tr>
+
+                    <tr>
+                        <td>Balance transfer</td>
+                        <td>Paying off debt on another card</td>
+                        <td>Reduced or 0% rate for a promotional period</td>
+                    </tr>
+
+                    <tr>
+                        <td>School fees</td>
+                        <td>Parents paying UAE tuition</td>
+                        <td>Up to 10% back on education spend</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- How it works -->
+        <section id="works" class="content-section">
+
+            <h2>How Does a Credit Card Actually Work?</h2>
+
+            <p>
+                When a bank approves your application, they set a credit limit,
+                the maximum you can spend before you need to pay some of it back.
+                Every time you tap, swipe or enter your card details online,
+                the bank pays the merchant on your behalf.
+            </p>
+
+            <p>
+                From there you have a choice. Pay the full balance by the due date
+                and you generally pay no interest at all. Pay only part of it,
+                or just the minimum due, and the bank may charge interest on the
+                remaining balance.
+            </p>
+
+
+            <div class="tip-box">
+
+                <span>💡</span>
+
+                <p>
+                    <strong>Two numbers matter most when you're comparing cards:</strong>
+                    the interest rate you'd pay if you carried a balance, and the
+                    annual fee, if there is one.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Complete guide sections -->
+        <section id="pros" class="content-section">
+            <h2>The Real Pros and Cons of Carrying a Credit Card</h2>
+            <div class="two-columns">
+                <div>
+                    <h3>Pros</h3>
+                    <ul>
+                        <li>More purchasing power when you need it.</li>
+                        <li>Cashback and rewards on eligible spending.</li>
+                        <li>Easier to track expenses than cash.</li>
+                        <li>Can help build your credit history when managed responsibly.</li>
+                        <li>Extra purchase protection on eligible items.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Cons</h3>
+                    <ul>
+                        <li>Easy to overspend without discipline.</li>
+                        <li>Interest and late fees can add up after missed payments.</li>
+                        <li>Carrying a balance for too long can become expensive debt.</li>
+                        <li>Too many cards can make spending harder to track.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="choose" class="content-section">
+            <h2>How to Actually Choose the Right Card for You</h2>
+            <ul class="big-list">
+                <li>Start with your own spending: groceries, dining, fuel, travel and online purchases.</li>
+                <li>Compare the annual fee against the rewards or cashback you can realistically earn.</li>
+                <li>Look beyond the welcome bonus and check the everyday earn rate.</li>
+                <li>Check the minimum salary and any salary-transfer requirement before applying.</li>
+                <li>Confirm acceptance, credit limit, card controls and spend-alert features.</li>
+            </ul>
+        </section>
+
+        <section id="mistakes" class="content-section">
+            <h2>Common Mistakes That Quietly Cost Cardholders Money</h2>
+            <div class="two-columns">
+                <div>
+                    <h3>Money mistakes</h3>
+                    <ul>
+                        <li>Carrying a balance instead of paying in full.</li>
+                        <li>Only ever paying the minimum due.</li>
+                        <li>Missing payment due dates.</li>
+                        <li>Maxing out the credit limit.</li>
+                        <li>Taking frequent cash advances.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Security and usage mistakes</h3>
+                    <ul>
+                        <li>Ignoring the monthly statement.</li>
+                        <li>Entering card details over public Wi-Fi.</li>
+                        <li>Throwing away receipts or statements without shredding them.</li>
+                        <li>Sharing a PIN or one-time password.</li>
+                        <li>Letting reward points expire unused.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="fees" class="content-section">
+            <h2>Typical Fees and Charges to Know Before You Apply</h2>
+            <table>
+                <thead><tr><th>CHARGE</th><th>WHEN IT APPLIES</th></tr></thead>
+                <tbody>
+                    <tr><td>Annual fee</td><td>The yearly cost of holding the primary card. Some cards are free for life or waive the first year.</td></tr>
+                    <tr><td>Supplementary card fee</td><td>A smaller yearly cost if you add a card for a family member.</td></tr>
+                    <tr><td>Retail interest</td><td>Charged on a balance that is not paid in full by the due date.</td></tr>
+                    <tr><td>Cash advance fee</td><td>Charged when cash is withdrawn using the credit card, usually with a separate rate.</td></tr>
+                    <tr><td>Late payment fee</td><td>Charged when a payment is missed or made after the due date.</td></tr>
+                    <tr><td>Over-limit fee</td><td>May apply when spending exceeds the approved credit limit.</td></tr>
+                    <tr><td>Foreign transaction fee</td><td>A percentage that may be added to purchases made in a currency other than AED.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="when" class="content-section">
+            <h2>When to Apply for a Credit Card in the UAE</h2>
+            <p>Good timing generally means you have a stable salary history, comfortably meet the card's minimum income requirement and understand why the card fits your spending. If you are still in a probation period or have recently had an application rejected, it can be sensible to wait and review the bank's current criteria before applying again.</p>
+        </section>
+
+        <section id="faq" class="content-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="page-box">
+                <h3>What is the minimum salary needed for a credit card in the UAE?</h3>
+                <p>Many UAE cards start around AED 5,000 per month, while premium cards can require considerably more depending on the issuer and card tier.</p>
+                <h3>Does applying for several credit cards at once hurt my chances?</h3>
+                <p>Multiple applications in a short period can result in several credit checks and may make lenders more cautious.</p>
+                <h3>Do UAE credit cards offer cashback or rewards?</h3>
+                <p>Yes. Depending on the card, benefits can include cashback, reward points, air miles, lounge access and dining discounts.</p>
+                <h3>Can a self-employed person get a credit card in the UAE?</h3>
+                <p>Yes. Banks may ask for an Emirates ID, trade licence and several months of business bank statements rather than a standard salary certificate.</p>
+                <h3>Can I get a credit card without salary transfer?</h3>
+                <p>Some banks accept applications without salary transfer and verify income through recent bank statements, subject to their own eligibility rules.</p>
+                <h3>Is it safe to use a credit card online in the UAE?</h3>
+                <p>Use trusted websites and keep transaction alerts and one-time-password protections enabled. Never share your PIN or OTP.</p>
+                <h3>Which credit card is the best?</h3>
+                <p>There is no single best card for everyone. The right choice depends on your salary, spending categories, annual-fee tolerance and preferred benefits.</p>
+                <h3>How do I apply online?</h3>
+                <p>Compare cards, check eligibility, prepare the required documents and then submit the application through the relevant bank or authorised partner.</p>
+            </div>
+        </section>
+
+    </main>
+</section>
+
+
+
+<!-- =========================
+     CLEAN WHITE FOOTER
+========================= -->
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-inner">
+
+    <div class="footer-top">
+      <div class="footer-intro">
+        <div class="footer-brand">
+          <img
+            class="footer-logo-image"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmAaOVFUlJ1iL_dijYpLqK_EesUdevpsKhXDMietheOg&s=10"
+            alt="Website Logo"
+          >
+          <div class="footer-brand-title">MySilah</div>
+        </div>
+        A premium, professional lead referral platform for referral partners, agencies and financial institutions across the UAE.
+      </div>
+
+      <div class="footer-column">
+        <h3>Platform</h3>
+        <a href="https://mysilah.ae/#agents">For Professional Referral Partners</a>
+        <a href="https://mysilah.ae/#agencies">For Partner Agencies</a>
+        <a href="https://mysilah.ae/#banks">For Banks &amp; FIs</a>
+        <a href="https://mysilah.ae/#features">Features</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Company</h3>
+        <a href="https://mysilah.ae/">Home</a>
+        <a href="https://mysilah.ae/">About</a>
+        <a href="https://mysilah.ae/#features">Products</a>
+        <a href="https://mysilah.ae/#contact">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <a href="https://mysilah.ae/terms">Terms &amp; Conditions</a>
+        <a href="https://mysilah.ae/privacy-policy">Privacy Policy</a>
+        <a href="https://mysilah.ae/cookie-policy">Cookies</a>
+        <a href="https://mysilah.ae/data-policy">Data Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-about">
+      <div class="footer-about-title">🤝 About MySilah &amp; How This Page Works</div>
+      <strong>Who We Are:</strong> MySilah is an independent financial comparison service based in Dubai. This page brings together credit-card fees, rates and benefits from banks across the UAE so you can compare them side by side in one place instead of visiting multiple bank websites.
+      <br><br>
+      <strong>How We Make Money:</strong> Comparing credit cards on MySilah is free. Some banks may pay a referral fee if you apply through a link and your application is approved; others may be listed at no cost. That relationship does not determine where a card appears or how it is ranked.
+    </div>
+
+    <div class="footer-disclaimer">
+      <strong>Important Disclaimer:</strong> MySilah is a digital customer introduction platform and is not a bank, financial institution, licensed lender, financial advisor, or regulated financial services provider. MySilah does not assess creditworthiness, approve or decline applications, or provide financial advice. Banking products are offered, assessed and approved by the respective UAE partner banks. Fees, rates and benefits can change, so always confirm current information directly with the relevant bank or an authorised representative before applying.
+      <br><br>
+      Customer referrals require explicit customer consent. This platform is intended for UAE residents above the applicable age and operates in accordance with UAE data protection and consumer protection principles.
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 <strong>Silah L.L.C-FZ Dubai, UAE</strong></div>
+      <div>📞 +971 4 572 2603 &nbsp; · &nbsp; A premium banking referral platform for the UAE.</div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   HERO CONTACT BOX INTERACTIONS
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+    const contactBox = document.getElementById('contactBox');
+    const contactClose = document.getElementById('contactClose');
+    const contactNav = document.getElementById('contactNav');
+    const getStartedButton = document.getElementById('getStartedButton');
+    const findButton = document.getElementById('findButton');
+    const quickForm = document.getElementById('quickApplicationForm');
+    const quickSuccess = document.getElementById('quickSuccess');
+
+    function showContactBox() {
+        contactBox.style.display = '';
+        contactBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        contactBox.animate([
+            { transform: 'translateY(12px)', opacity: .7 },
+            { transform: 'translateY(0)', opacity: 1 }
+        ], { duration: 350, easing: 'ease-out' });
+    }
+
+    function hideContactBox() {
+        contactBox.style.display = 'none';
+    }
+
+    if (contactNav) {
+        contactNav.addEventListener('click', function (e) {
+            e.preventDefault();
+            showContactBox();
+        });
+    }
+
+    if (getStartedButton) getStartedButton.addEventListener('click', showContactBox);
+    if (findButton) findButton.addEventListener('click', showContactBox);
+
+    if (contactClose) {
+        contactClose.addEventListener('click', function () {
+            hideContactBox();
+        });
+    }
+
+    if (quickForm) {
+        quickForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            quickSuccess.classList.add('show');
+            setTimeout(function () {
+                quickSuccess.classList.remove('show');
+            }, 4500);
+        });
+    }
+});
+</script>
+
+</body>
+</html>
